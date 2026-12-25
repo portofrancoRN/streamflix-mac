@@ -61,6 +61,10 @@ pkg.build.mac = {
   // file identici nelle due build temporanee: non vanno fusi con lipo
   x64ArchFiles: "Contents/Resources/{arm64,x64}/**",
 };
+// riquadro "Informazioni su": autore originale più chi cura la versione Mac
+pkg.build.mac.extendInfo = {
+  NSHumanReadableCopyright: "Copyright © 2026 MyLuxy\nVersione macOS: Portofranco",
+};
 writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
 copyFileSync(join(here, "icon.icns"), join(client, "assets", "icon.icns"));
 console.log("patch macOS applicate");
