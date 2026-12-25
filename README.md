@@ -11,7 +11,6 @@
   <br />
   <br />
    <a href="https://github.com/portofrancoRN/streamflix-mac/releases/latest"><img src="https://img.shields.io/github/downloads/portofrancoRN/streamflix-mac/total?style=for-the-badge&logo=github" alt="Downloads" /></a>
-  <a href="https://ko-fi.com/myluxy"><img src="https://img.shields.io/badge/Sponsor_MyLuxy-Ko--fi-db61a2?style=for-the-badge&logo=kofi&logoColor=white" alt="Sponsor MyLuxy on Ko-fi" /></a>
 </p>
 
 <details>
