@@ -1,39 +1,26 @@
-# StreamFlix per macOS (universal)
-
-Build non ufficiale di [MyLuxy/streamflix-desktop](https://github.com/MyLuxy/streamflix-desktop) (licenza Apache-2.0). Versione macOS a cura di Portofranco.
-
-Installazione: scarica il `.dmg` dalle release, copia l'app in Applicazioni, poi esegui `xattr -cr /Applications/StreamFlix.app`.
-
-Le modifiche per macOS sono nella cartella `mac/`. La build include ffmpeg (GPL), tramite il pacchetto ffmpeg-static.
-
----
-
-<h1 align="center">Streamflix Desktop</h1>
+<h1 align="center">StreamFlix for macOS</h1>
 
 <p align="center">
-  <img src=".github/docs/StreamFlixLogo.png" height="235px" />
+  <img src="images/logo.png" alt="StreamFlix" height="128px" />
   <br />
-  <strong> Desktop Port</strong> - Standalone desktop version of Streamflix Reborn
+  <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%2B_Intel-2aa9b8?style=for-the-badge&logo=apple&logoColor=white" alt="macOS universal" />
   <br />
-  An open-source desktop app for educational streaming interface, with a Kotlin backend and a Next.js/Electron frontend
+  <strong>macOS universal build</strong> of Streamflix Desktop, the desktop port of Streamflix Reborn
+  <br />
+  Unofficial build of <a href="https://github.com/MyLuxy/streamflix-desktop">MyLuxy/streamflix-desktop</a>, maintained by Portofranco
   <br />
   <br />
-   <a href="https://github.com/MyLuxy/streamflix-desktop/releases/latest"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/MyLuxy/streamflix-desktop/badges/downloads.json&style=for-the-badge" alt="Downloads" width="216" /></a>
-  <a href="https://ko-fi.com/myluxy"><img src=".github/sponsor-badge.svg" alt="Sponsor MyLuxy on Ko-fi" width="171" /></a>
+   <a href="https://github.com/portofrancoRN/streamflix-mac/releases/latest"><img src="https://img.shields.io/github/downloads/portofrancoRN/streamflix-mac/total?style=for-the-badge&logo=github" alt="Downloads" /></a>
+  <a href="https://ko-fi.com/myluxy"><img src="images/sponsor.svg" alt="Sponsor MyLuxy on Ko-fi" width="171" /></a>
 </p>
 
 <details>
   <summary>Table of Contents</summary>
 
 - [About the project](#about-the-project)
-  - [What is Streamflix Desktop?](#-what-is-streamflix-desktop)
-  - [Features](#features)
-  - [Built with](#built-with)
-- [Getting started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Setup](#setup)
-- [Development](#development)
-- [Contributing](#contributing)
+- [Features](#features)
+- [Installation](#installation)
+- [How the build works](#how-the-build-works)
 - [Legal Disclaimer](#legal-disclaimer)
 - [Credits & Authors](#credits--authors)
 - [License](#license)
@@ -42,21 +29,16 @@ Le modifiche per macOS sono nella cartella `mac/`. La build include ffmpeg (GPL)
 ## About the project
 
 <p align="center">
-  <img src=".github/docs/StreamFlixDesktop.png" alt="Streamflix Preview">
+  <img src="images/preview.png" alt="Streamflix Preview">
 </p>
+
+MyLuxy stopped publishing macOS builds after version 1.0.13. This repository brings them back as a universal app for Apple Silicon and Intel Macs.
 
 **Streamflix Desktop** is a standalone desktop port of [Streamflix Reborn](https://git.gay/streamflix-reborn2/streamflix), itself a community continuation of the original Streamflix project created by [Lory-Stan TANASI](https://github.com/stantanasi). This port swaps the Android app shell for a Kotlin/JVM backend and a Next.js web UI, packaged as a native desktop app with Electron.
 
 Streamflix Desktop provides a user interface for accessing publicly available streaming content from various third-party providers, aggregated behind a single local backend.
 
 This app is designed for educational purposes and personal use only. Users are responsible for ensuring they have proper authorization to access any content they view through this application.
-
-### 🖥️ What is Streamflix Desktop?
-
-- **Standalone fork**: independent from the original Android-focused repo, packaged for Windows/Linux
-- **Same vision**: maintains the original educational and open-source philosophy
-- **Native desktop shell**: no Android Studio, no phone/emulator required
-- **Respectful fork**: built with full respect for the original creator's work
 
 ### Features
 
@@ -65,7 +47,10 @@ This app is designed for educational purposes and personal use only. Users are r
 - No account required for the app interface
 - Download the contents
 - Resume from last playback position
-- Runs as a native desktop app (Windows/Linux)
+- Runs as a native macOS app on Apple Silicon and Intel
+- Notifies you when a new macOS build is available
+
+For Windows and Linux, use [the original project](https://github.com/MyLuxy/streamflix-desktop/releases/latest).
 
 ### Built with
 
@@ -75,46 +60,23 @@ This app is designed for educational purposes and personal use only. Users are r
 - [Electron](https://www.electronjs.org) (desktop shell, `desktop-client/`)
 - Coroutines
 
-## Getting started
+## Installation
 
-### Prerequisites
-
-- [JDK 17](https://adoptium.net) (Temurin recommended)
-- [Node.js](https://nodejs.org) (LTS)
-
-### Setup
-
-Clone the project to your local machine:
+1. Download the `.dmg` from the [latest release](https://github.com/portofrancoRN/streamflix-mac/releases/latest).
+2. Drag StreamFlix into Applications.
+3. The app is not notarized by Apple, so run this once in Terminal:
 
 ```bash
-git clone https://github.com/MyLuxy/streamflix-desktop.git
-cd streamflix-desktop
+xattr -cr /Applications/StreamFlix.app
 ```
 
-## Development
+Updates are not installed automatically: when the app tells you a new version is available, download it and replace the old one.
 
-Backend (Kotlin HTTP API + HLS proxy), from the repo root:
+## How the build works
 
-```bash
-./gradlew :desktop:runBackend
-```
+This repository does not contain the app source code. A GitHub Actions workflow checks for new releases of the original project every 6 hours, applies the macOS changes in [`mac/`](mac/), builds both architectures and publishes a universal `.dmg`. ffmpeg (GPL) is included through the ffmpeg-static package.
 
-Frontend (Next.js), from `web/`:
-
-```bash
-npm install
-npm run dev
-```
-
-## Contributing
-
-Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'feat: add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a pull request
+Please report macOS packaging problems here; for the app itself, see the [original project](https://github.com/MyLuxy/streamflix-desktop).
 
 ## Legal Disclaimer
 
@@ -148,6 +110,9 @@ This application is provided "as is" for educational purposes. The developers:
 
 ### Desktop Port
 - **[MyLuxy](https://github.com/MyLuxy)** - Desktop port maintainer
+
+### macOS universal build
+- **[Portofranco](https://github.com/portofrancoRN)** - macOS build maintainer
 
 ## License
 
