@@ -41,6 +41,15 @@ if (!repo) throw new Error("manca GITHUB_REPOSITORY (utente/repository)");
 writeFileSync(join(client, "src", "mac-notice.js"),
   readFileSync(join(here, "mac-notice.js"), "utf8").replace("__REPO__", repo));
 
+// il server Next.js va avviato dall'Helper di Electron (nascosto), altrimenti compare "exec" nel Dock
+patch("src/frontend-manager.js",
+  "const child = spawn(process.execPath, [serverJs], {",
+  `const name = path.basename(process.execPath);
+  const helper = path.join(path.dirname(process.execPath), "..", "Frameworks",
+    name + " Helper.app", "Contents", "MacOS", name + " Helper");
+  const runtime = process.platform === "darwin" && fs.existsSync(helper) ? helper : process.execPath;
+  const child = spawn(runtime, [serverJs], {`);
+
 const pkgPath = join(client, "package.json");
 const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
 pkg.build.extraResources = [
