@@ -11,7 +11,7 @@ Le modifiche per macOS sono nella cartella `mac/`. La build include ffmpeg (GPL)
 <h1 align="center">Streamflix Desktop</h1>
 
 <p align="center">
-  <img src="https://github.com/MyLuxy/streamflix-desktop/raw/v1.0.15/.github/docs/StreamFlixLogo.png" height="235px" />
+  <img src=".github/docs/StreamFlixLogo.png" height="235px" />
   <br />
   <strong> Desktop Port</strong> - Standalone desktop version of Streamflix Reborn
   <br />
@@ -19,7 +19,7 @@ Le modifiche per macOS sono nella cartella `mac/`. La build include ffmpeg (GPL)
   <br />
   <br />
    <a href="https://github.com/MyLuxy/streamflix-desktop/releases/latest"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/MyLuxy/streamflix-desktop/badges/downloads.json&style=for-the-badge" alt="Downloads" width="216" /></a>
-  <a href="https://ko-fi.com/myluxy"><img src="https://github.com/MyLuxy/streamflix-desktop/raw/v1.0.15/.github/sponsor-badge.svg" alt="Sponsor MyLuxy on Ko-fi" width="171" /></a>
+  <a href="https://ko-fi.com/myluxy"><img src=".github/sponsor-badge.svg" alt="Sponsor MyLuxy on Ko-fi" width="171" /></a>
 </p>
 
 <details>
@@ -42,7 +42,7 @@ Le modifiche per macOS sono nella cartella `mac/`. La build include ffmpeg (GPL)
 ## About the project
 
 <p align="center">
-  <img src="https://github.com/MyLuxy/streamflix-desktop/raw/v1.0.15/.github/docs/StreamFlixDesktop.png" alt="Streamflix Preview">
+  <img src=".github/docs/StreamFlixDesktop.png" alt="Streamflix Preview">
 </p>
 
 **Streamflix Desktop** is a standalone desktop port of [Streamflix Reborn](https://git.gay/streamflix-reborn2/streamflix), itself a community continuation of the original Streamflix project created by [Lory-Stan TANASI](https://github.com/stantanasi). This port swaps the Android app shell for a Kotlin/JVM backend and a Next.js web UI, packaged as a native desktop app with Electron.
