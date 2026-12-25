@@ -1,7 +1,7 @@
 <h1 align="center">StreamFlix for macOS</h1>
 
 <p align="center">
-  <img src="images/logo-macos.png" alt="StreamFlix for macOS" height="120px" />
+  <img src="images/header.png" alt="StreamFlix for macOS" height="120px" />
   <br />
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%2B_Intel-2aa9b8?style=for-the-badge&logo=apple&logoColor=white" alt="macOS universal" />
   <br />
