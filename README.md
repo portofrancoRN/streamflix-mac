@@ -1,7 +1,7 @@
 <h1 align="center">StreamFlix for macOS</h1>
 
 <p align="center">
-  <img src="images/logo.png" alt="StreamFlix" height="128px" />
+  <img src="images/logo-macos.png" alt="StreamFlix for macOS" height="120px" />
   <br />
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%2B_Intel-2aa9b8?style=for-the-badge&logo=apple&logoColor=white" alt="macOS universal" />
   <br />
@@ -11,7 +11,7 @@
   <br />
   <br />
    <a href="https://github.com/portofrancoRN/streamflix-mac/releases/latest"><img src="https://img.shields.io/github/downloads/portofrancoRN/streamflix-mac/total?style=for-the-badge&logo=github" alt="Downloads" /></a>
-  <a href="https://ko-fi.com/myluxy"><img src="images/sponsor.svg" alt="Sponsor MyLuxy on Ko-fi" width="171" /></a>
+  <a href="https://ko-fi.com/myluxy"><img src="https://img.shields.io/badge/Sponsor_MyLuxy-Ko--fi-db61a2?style=for-the-badge&logo=kofi&logoColor=white" alt="Sponsor MyLuxy on Ko-fi" /></a>
 </p>
 
 <details>
@@ -29,7 +29,7 @@
 ## About the project
 
 <p align="center">
-  <img src="images/preview.png" alt="Streamflix Preview">
+  <img src="images/screenshot.jpg" alt="Streamflix Preview">
 </p>
 
 MyLuxy stopped publishing macOS builds after version 1.0.13. This repository brings them back as a universal app for Apple Silicon and Intel Macs.
