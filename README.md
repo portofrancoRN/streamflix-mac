@@ -110,7 +110,7 @@ This application is provided "as is" for educational purposes. The developers:
 ### Desktop Port
 - **[MyLuxy](https://github.com/MyLuxy)** - Desktop port maintainer
 
-### macOS universal build
+### Mac OS universal build
 - **[Portofranco](https://github.com/portofrancoRN)** - macOS build maintainer
 
 ## License
