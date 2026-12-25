@@ -1,0 +1,140 @@
+name: Build macOS universal
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-mac
+
+env:
+  UPSTREAM: MyLuxy/streamflix-desktop
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # backend Java e frontend compilati in modo nativo per ogni architettura
+  native:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy:
+      matrix:
+        include:
+          - { arch: arm64, runner: macos-15 }
+          - { arch: x64, runner: macos-15-intel }
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ needs.check.outputs.tag }}
+          path: upstream
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: node mac/apply.mjs upstream
+      - run: npm ci
+        working-directory: upstream/web
+      - run: npm ci
+        working-directory: upstream/desktop-client
+      - name: Backend
+        working-directory: upstream/desktop-client
+        env:
+          TMDB_PERSONAL_API_KEY: ${{ secrets.TMDB_PERSONAL_API_KEY }}
+        run: node scripts/copy-backend.mjs
+      - name: Frontend
+        working-directory: upstream/desktop-client
+        run: node scripts/copy-frontend.mjs
+      - name: ffmpeg (serve per i download)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ff" ffmpeg-static@5.2.0
+          mkdir -p upstream/desktop-client/resources/ffmpeg
+          cp "$RUNNER_TEMP/ff/node_modules/ffmpeg-static/ffmpeg" upstream/desktop-client/resources/ffmpeg/
+      - name: Prova di avvio del backend
+        run: |
+          APP=upstream/desktop-client/resources/backend/Contents/MacOS/streamflix-backend
+          STREAMFLIX_BACKEND_PORT=3001 STREAMFLIX_DOWNLOADS_DIR="$RUNNER_TEMP" "$APP" &
+          PID=$!
+          curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors http://127.0.0.1:3001/api/providers >/dev/null
+          kill $PID
+      # tar conserva i permessi di esecuzione
+      - run: tar -C upstream/desktop-client/resources -cf res-${{ matrix.arch }}.tar backend web ffmpeg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: res-${{ matrix.arch }}
+          path: res-${{ matrix.arch }}.tar
+          retention-days: 1
+
+  package:
+    needs: [check, native]
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.UPSTREAM }}
+          ref: ${{ needs.check.outputs.tag }}
+          path: upstream
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: res-*
+          merge-multiple: true
+      - run: node mac/apply.mjs upstream
+      - run: |
+          for ARCH in arm64 x64; do
+            mkdir -p upstream/desktop-client/resources/$ARCH
+            tar -C upstream/desktop-client/resources/$ARCH -xf res-$ARCH.tar
+          done
+      - name: App universale
+        working-directory: upstream/desktop-client
+        run: |
+          npm ci
+          npx electron-builder --mac dir --universal --publish never -c.mac.identity=null
+      - name: Firma ad-hoc, controlli e dmg
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          APP=upstream/desktop-client/build/mac-universal/StreamFlix.app
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          lipo "$APP/Contents/MacOS/StreamFlix" -verify_arch arm64 x86_64
+          mkdir dmg
+          ditto "$APP" dmg/StreamFlix.app
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname StreamFlix -srcfolder dmg -ov -format UDZO "StreamFlix-${TAG#v}-macOS-universal.dmg"
+      - name: Pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          gh release create "$TAG" StreamFlix-*.dmg --repo "$GITHUB_REPOSITORY" \
+            --title "StreamFlix $TAG (macOS universal)" \
+            --notes "Compilata da $UPSTREAM $TAG con modifiche per macOS (cartella mac/). Non notarizzata: dopo aver copiato l'app in Applicazioni esegui: xattr -cr /Applications/StreamFlix.app"
